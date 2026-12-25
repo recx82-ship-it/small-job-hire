@@ -20,6 +20,7 @@ function validate(text: string): string {
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR?.trim() || "/output";
+const finalEntry = validate(entry);
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), validate(entry) + "\n", "utf8");
-console.log(entry);
+writeFileSync(join(outputDir, "entry.txt"), finalEntry + "\n", "utf8");
+console.log(finalEntry);
