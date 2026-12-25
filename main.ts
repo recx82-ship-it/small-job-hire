@@ -9,7 +9,7 @@ import { join } from "node:path";
 
 const entry = "Company: Plainform — rewrites signup-form error messages so stuck people can finish.\nJob: Rewrite three signup errors. Name the problem, give the next step, blame nobody, and reveal nothing about other accounts.\nWork:\n1. Date invalid.\n2. Password must be longer.\n3. That email is already registered.\nShift Lead: 61/100. No blame, good — but a stuck person still doesn't know the fix, and line 3 tells strangers who has an account.\nWork again:\n1. That date is in the past — pick today or later.\n2. Use 12 or more characters; a short phrase you can remember works.\n3. We couldn't sign you up with that email — try signing in, or use a different one.\nShift Lead: 86/100. Hired. Every line now points somewhere, and none of them blames the person reading it.";
 
-/** Enforce the gate: non-empty, at most 999 chars plus trailing newline. */
+/** Enforce the gate: non-empty, at most 999 code points plus newline. */
 function validate(text: string): string {
   const trimmed = text.trim();
   const count = [...trimmed].length;
